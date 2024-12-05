@@ -6,6 +6,7 @@ echo <github-personal-access-token> | docker login ghcr.io -u <github-username> 
 ```
 
 ```
+# Set version number
 VERSION="4.4.2"
 ```
 
