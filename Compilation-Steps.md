@@ -1,3 +1,9 @@
+## Authenticate for GHCR
+
+```
+echo <github-personal-access-token> | docker login ghcr.io -u <github-username> --password-stdin
+```
+
 ## Build on Windows for linux/amd64
 
 ```
