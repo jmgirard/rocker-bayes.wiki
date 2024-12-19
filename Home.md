@@ -1,1 +1,1 @@
-Welcome to the rocker-bayes wiki!
+[Compilation Steps](https://github.com/jmgirard/rocker-bayes/wiki/Compilation-Steps)
