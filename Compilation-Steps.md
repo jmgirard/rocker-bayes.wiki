@@ -39,10 +39,12 @@ docker push ghcr.io/jmgirard/rocker-bayes:${VER}-arm64
 
 ```
 # Create and push multiarchitecture manifest list for dockerhub.io
+docker manifest rm jmgirard/rocker-bayes:${VER}
 docker manifest create jmgirard/rocker-bayes:${VER} jmgirard/rocker-bayes:${VER}-amd64 jmgirard/rocker-bayes:${VER}-arm64
 docker manifest annotate jmgirard/rocker-bayes:${VER} jmgirard/rocker-bayes:${VER}-amd64 --arch amd64
 docker manifest annotate jmgirard/rocker-bayes:${VER} jmgirard/rocker-bayes:${VER}-arm64 --arch arm64
 docker manifest push jmgirard/rocker-bayes:${VER}
+docker manifest rm jmgirard/rocker-bayes:latest
 docker manifest create jmgirard/rocker-bayes:latest jmgirard/rocker-bayes:${VER}-amd64 jmgirard/rocker-bayes:${VER}-arm64
 docker manifest annotate jmgirard/rocker-bayes:latest jmgirard/rocker-bayes:${VER}-amd64 --arch amd64
 docker manifest annotate jmgirard/rocker-bayes:latest jmgirard/rocker-bayes:${VER}-arm64 --arch arm64
@@ -51,10 +53,12 @@ docker manifest push jmgirard/rocker-bayes:latest
 
 ```
 # Create and push multiarchitecture manifest list for ghcr.io
+docker manifest rm ghcr.io/jmgirard/rocker-bayes:${VER}
 docker manifest create ghcr.io/jmgirard/rocker-bayes:${VER} ghcr.io/jmgirard/rocker-bayes:${VER}-amd64 ghcr.io/jmgirard/rocker-bayes:${VER}-arm64
 docker manifest annotate ghcr.io/jmgirard/rocker-bayes:${VER} ghcr.io/jmgirard/rocker-bayes:${VER}-amd64 --arch amd64
 docker manifest annotate ghcr.io/jmgirard/rocker-bayes:${VER} ghcr.io/jmgirard/rocker-bayes:${VER}-arm64 --arch arm64
 docker manifest push ghcr.io/jmgirard/rocker-bayes:${VER}
+docker manifest rm ghcr.io/jmgirard/rocker-bayes:latest
 docker manifest create ghcr.io/jmgirard/rocker-bayes:latest ghcr.io/jmgirard/rocker-bayes:${VER}-amd64 ghcr.io/jmgirard/rocker-bayes:${VER}-arm64
 docker manifest annotate ghcr.io/jmgirard/rocker-bayes:latest ghcr.io/jmgirard/rocker-bayes:${VER}-amd64 --arch amd64
 docker manifest annotate ghcr.io/jmgirard/rocker-bayes:latest ghcr.io/jmgirard/rocker-bayes:${VER}-arm64 --arch arm64
