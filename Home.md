@@ -1,6 +1,6 @@
 ## Setup
 
-```
+```powershell
 # Authenticate for GHCR
 echo <github-personal-access-token> | docker login ghcr.io -u <github-username> --password-stdin
 ```
@@ -37,7 +37,7 @@ docker push ghcr.io/jmgirard/rocker-bayes:${VER}-arm64
 
 ## Create multi-architecture manifest list
 
-```
+```powershell
 # Create and push multiarchitecture manifest list for dockerhub.io
 docker manifest rm jmgirard/rocker-bayes:${VER}
 docker manifest create jmgirard/rocker-bayes:${VER} jmgirard/rocker-bayes:${VER}-amd64 jmgirard/rocker-bayes:${VER}-arm64
@@ -51,7 +51,7 @@ docker manifest annotate jmgirard/rocker-bayes:latest jmgirard/rocker-bayes:${VE
 docker manifest push jmgirard/rocker-bayes:latest
 ```
 
-```
+```powershell
 # Create and push multiarchitecture manifest list for ghcr.io
 docker manifest rm ghcr.io/jmgirard/rocker-bayes:${VER}
 docker manifest create ghcr.io/jmgirard/rocker-bayes:${VER} ghcr.io/jmgirard/rocker-bayes:${VER}-amd64 ghcr.io/jmgirard/rocker-bayes:${VER}-arm64
