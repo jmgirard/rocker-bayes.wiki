@@ -12,7 +12,7 @@ echo <github-personal-access-token> | docker login ghcr.io -u <github-username> 
 $VER="4.4.2"
 
 # Build and push to dockerhub.io
-docker build -f bayes_${VER}.Dockerfile -t jmgirard/rocker-bayes:${VER}-amd64 .
+docker build --no-cache -f bayes_${VER}.Dockerfile -t jmgirard/rocker-bayes:${VER}-amd64 .
 docker push jmgirard/rocker-bayes:${VER}-amd64
 
 # Retag and push to ghcr.io
@@ -27,7 +27,7 @@ docker push ghcr.io/jmgirard/rocker-bayes:${VER}-amd64
 VER="4.4.2"
 
 # Build and push to dockerhub.io
-docker buildx build --platform linux/arm64 --load -f bayes_${VER}.Dockerfile -t jmgirard/rocker-bayes:${VER}-arm64 .
+docker buildx build --platform linux/arm64 --load --no-cache -f bayes_${VER}.Dockerfile -t jmgirard/rocker-bayes:${VER}-arm64 .
 docker push jmgirard/rocker-bayes:${VER}-arm64
 
 # Retag and push to ghcr.io
