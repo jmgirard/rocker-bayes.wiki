@@ -1,11 +1,10 @@
-## Step 0: Setup
+# Step 0: Setup
 
 ```powershell
-# Authenticate for GHCR
 echo <github-personal-access-token> | docker login ghcr.io -u <github-username> --password-stdin
 ```
 
-## Step 1: Build on Mac (Apple Silicon) for linux/arm64
+# Step 1: Build on Mac (Apple Silicon) for linux/arm64
 
 ```sh
 VER="noble"
@@ -15,7 +14,7 @@ docker tag jmgirard/rocker-bayes:${VER}-arm64 ghcr.io/jmgirard/rocker-bayes:${VE
 docker push ghcr.io/jmgirard/rocker-bayes:${VER}-arm64
 ```
 
-## Step 2: Build on Windows for linux/amd64
+# Step 2: Build on Windows for linux/amd64
 
 ```powershell
 $VER = "noble"
