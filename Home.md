@@ -9,7 +9,7 @@ echo <github-personal-access-token> | docker login ghcr.io -u <github-username> 
 
 ```sh
 VER="noble"
-docker buildx build --platform linux/arm64 --load --no-cache -f bayes_${VER}.Dockerfile -t jmgirard/rocker-bayes:${VER}-arm64 .
+docker buildx build --platform linux/arm64 --load --no-cache -f ${VER}.Dockerfile -t jmgirard/rocker-bayes:${VER}-arm64 .
 docker push jmgirard/rocker-bayes:${VER}-arm64
 docker tag jmgirard/rocker-bayes:${VER}-arm64 ghcr.io/jmgirard/rocker-bayes:${VER}-arm64
 docker push ghcr.io/jmgirard/rocker-bayes:${VER}-arm64
@@ -19,7 +19,7 @@ docker push ghcr.io/jmgirard/rocker-bayes:${VER}-arm64
 
 ```powershell
 $VER = "noble"
-docker build --no-cache -f "bayes_$VER.Dockerfile" -t "jmgirard/rocker-bayes:$VER-amd64" .
+docker build --no-cache -f "$VER.Dockerfile" -t "jmgirard/rocker-bayes:$VER-amd64" .
 docker push "jmgirard/rocker-bayes:$VER-amd64"
 docker tag "jmgirard/rocker-bayes:$VER-amd64" "ghcr.io/jmgirard/rocker-bayes:$VER-amd64"
 docker push "ghcr.io/jmgirard/rocker-bayes:$VER-amd64"
