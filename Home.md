@@ -9,7 +9,7 @@ echo <github-personal-access-token> | docker login ghcr.io -u <github-username> 
 
 ```powershell
 # Set version number
-$VER="4.4.3"
+$VER="noble"
 
 # Build and push to dockerhub.io
 docker build --no-cache -f bayes_${VER}.Dockerfile -t jmgirard/rocker-bayes:${VER}-amd64 .
@@ -24,7 +24,7 @@ docker push ghcr.io/jmgirard/rocker-bayes:${VER}-amd64
 
 ```sh
 # Set version number
-VER="4.4.3"
+VER="noble"
 
 # Build and push to dockerhub.io
 docker buildx build --platform linux/arm64 --load --no-cache -f bayes_${VER}.Dockerfile -t jmgirard/rocker-bayes:${VER}-arm64 .
